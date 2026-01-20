@@ -1,18 +1,25 @@
 import React from "react";
 import { assets } from "../assets/assets"; // ✅ FIXED (required import)
+import { useNavigate } from "react-router-dom";
+
 
 const carcards = ({ car }) => {
   // Make sure currency and price are numbers and show correctly
   const currency = import.meta.env.VITE_CURRENCY || "$";
-  const price = car.priceperDay || 0; // fallback if price is missing
+  const price = car.price || 0; // fallback if price is missing
+  const navigate = useNavigate(); // Placeholder for navigate function if needed
 
   // Ensure image exists, fallback if missing
-  const carImg = car.img ? car.img : assets.default_car; // add a default car image in your assets
+  const carImg = car.image ? car.image : assets.default_car; // add a default car image in your assets
 
   return (
-    <div className="group rounded-xl overflow-hidden shadow-lg hover:-translate-y-1 transition-all duration-500 cursor-pointer">
-
-      {/* Image */}
+<div
+  onClick={() => {
+    navigate(`/cars/${car._id}`);
+    scrollTo(0, 0);
+  }}
+  className="group rounded-xl overflow-hidden shadow-lg hover:-translate-y-1 transition-all duration-500 cursor-pointer"
+>      {/* Image */}
       <div className="relative h-48 overflow-hidden">
         <img
           src={carImg}
